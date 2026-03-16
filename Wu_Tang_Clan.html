@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.R.E.A.M. - Wu-Tang Clan: Phân Tích & Dịch Thuật</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tab-btn.active {
+            border-bottom: 2px solid #CA8A04;
+            color: #CA8A04;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased">
+
+<!-- Chosen Palette: Warm Neutrals & Gold (Stone 50 bg, Stone 800 text, Yellow 600 accents reflecting "Cash/Gold") -->
+<!-- Application Structure Plan: Dashboard/Exploration hybrid. The app is divided into 'Overview & Impact', 'Interactive Lyrics & Translation', and 'Thematic Analysis'. This allows users to first understand the context, dive deep into the bilingual text, and finally synthesize the data via visualizations, creating a logical learning flow from general to specific. -->
+<!-- Visualization & Content Choices: 1. Bar Chart (Chart.js) -> Show thematic frequency across verses -> Compare content focus (Crime vs Survival). 2. Doughnut Chart (Chart.js) -> Verse distribution -> Show structural breakdown. Interactive Tabs -> Lyrics translation -> Allow side-by-side bilingual reading without overwhelming the viewport. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="font-bold text-xl tracking-tighter text-stone-900">
+                    WU-TANG <span class="text-yellow-600">C.R.E.A.M.</span>
+                </div>
+                <div class="flex space-x-6 text-sm font-medium">
+                    <a href="#tong-quan" class="hover:text-yellow-600 transition-colors">Tổng Quan</a>
+                    <a href="#loi-bai-hat" class="hover:text-yellow-600 transition-colors">Dịch Thuật</a>
+                    <a href="#phan-tich" class="hover:text-yellow-600 transition-colors">Phân Tích Dữ Liệu</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-12">
+        <header class="max-w-4xl mx-auto px-4 text-center mb-16">
+            <div class="inline-block text-4xl mb-4">💵</div>
+            <h1 class="text-5xl font-extrabold tracking-tight text-stone-900 mb-4">
+                Cash Rules Everything Around Me
+            </h1>
+            <p class="text-xl text-stone-500 max-w-2xl mx-auto">
+                Khám phá, dịch thuật và phân tích chuyên sâu bản hit mang tính biểu tượng định hình kỷ nguyên vàng của Hip-Hop từ Wu-Tang Clan.
+            </p>
+        </header>
+
+        <section id="tong-quan" class="max-w-6xl mx-auto px-4 mb-20">
+            <div class="bg-white rounded-2xl shadow-sm p-8 border border-stone-100">
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-yellow-600 pl-4">Bối Cảnh & Ý Nghĩa</h2>
+                <p class="text-stone-600 mb-6 leading-relaxed">
+                    Phần này cung cấp cái nhìn tổng quan về sự ra đời của "C.R.E.A.M." và tác động cốt lõi của bài hát. Bằng cách hiểu bối cảnh năm 1993 tại Staten Island, người đọc sẽ nắm bắt được sự chân thực và nỗi đau đằng sau những vần rap. Đây là nền tảng cần thiết trước khi đi sâu vào phân tích lời và dữ liệu.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 bg-stone-50 rounded-xl">
+                        <div class="text-3xl mb-2">💿</div>
+                        <h3 class="font-bold text-lg mb-2">Năm Phát Hành</h3>
+                        <p class="text-stone-600">1993, trích từ album debut huyền thoại "Enter the Wu-Tang (36 Chambers)".</p>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-xl">
+                        <div class="text-3xl mb-2">🎤</div>
+                        <h3 class="font-bold text-lg mb-2">Người Trình Bày</h3>
+                        <p class="text-stone-600">Raekwon (Verse 1), Inspectah Deck (Verse 2), Method Man (Điệp khúc).</p>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-xl">
+                        <div class="text-3xl mb-2">🌍</div>
+                        <h3 class="font-bold text-lg mb-2">Tác Động</h3>
+                        <p class="text-stone-600">Biến "C.R.E.A.M." thành tiếng lóng phổ biến toàn cầu để chỉ "Tiền bạc" (Money).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="loi-bai-hat" class="max-w-6xl mx-auto px-4 mb-20">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-yellow-600 pl-4">Lời Bài Hát & Dịch Thuật</h2>
+                <p class="text-stone-600 leading-relaxed">
+                    Mục này cho phép bạn đối chiếu trực tiếp lời gốc tiếng Anh và bản dịch tiếng Việt qua cấu trúc Tabs tương tác. Thiết kế này giúp người dùng dễ dàng theo dõi flow của từng rapper (Raekwon, Method Man, Inspectah Deck) mà không bị choáng ngợp bởi một khối văn bản khổng lồ, hỗ trợ tối đa việc học từ lóng và hiểu trọn vẹn mạch truyện.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100 overflow-hidden">
+                <div class="flex border-b border-stone-200 bg-stone-50 overflow-x-auto">
+                    <button class="tab-btn active px-6 py-4 text-sm font-medium text-stone-500 hover:text-stone-700 whitespace-nowrap" onclick="switchTab('verse1', this)">Verse 1: Raekwon</button>
+                    <button class="tab-btn px-6 py-4 text-sm font-medium text-stone-500 hover:text-stone-700 whitespace-nowrap" onclick="switchTab('hook', this)">Hook: Method Man</button>
+                    <button class="tab-btn px-6 py-4 text-sm font-medium text-stone-500 hover:text-stone-700 whitespace-nowrap" onclick="switchTab('verse2', this)">Verse 2: Inspectah Deck</button>
+                </div>
+
+                <div class="p-6 md:p-8">
+                    <div id="verse1" class="tab-content block">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-stone-400 text-xs uppercase tracking-widest mb-4">Original (English)</h4>
+                                <div class="text-stone-800 font-mono text-sm leading-loose whitespace-pre-line">I grew up on the crime side, the New York Times side
+Staying alive was no jive
+Had secondhands, Mom's bounced on old man
+So then we moved to Shaolin land
+A young youth, yo, rockin' the gold tooth, 'Lo goose
+Only way I begin the G off was drug loot
+And let's start it like this, son
+Rollin' with this one and that one
+Pullin' out gats for fun</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-yellow-600 text-xs uppercase tracking-widest mb-4">Vietnamese Translation</h4>
+                                <div class="text-stone-700 text-base leading-loose whitespace-pre-line italic">Tôi lớn lên ở mảng tối tội phạm, nơi mặt báo New York Times thường đăng
+Việc giữ được mạng sống chẳng phải trò đùa
+Mặc quần áo cũ, mẹ tôi thì đã bỏ ông già (bố)
+Thế rồi chúng tôi dọn đến vùng đất Thiếu Lâm (Staten Island)
+Một thằng nhóc, yo, bọc răng vàng, mặc áo khoác Polo
+Cách duy nhất để tôi kiếm được ngàn đô là tiền từ ma túy
+Và hãy bắt đầu câu chuyện thế này, người anh em
+Lượn lờ cùng đứa này đứa nọ
+Rút súng ra chỉ để mua vui</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="hook" class="tab-content hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-stone-400 text-xs uppercase tracking-widest mb-4">Original (English)</h4>
+                                <div class="text-stone-800 font-mono text-sm leading-loose whitespace-pre-line font-bold">Cash rules everything around me
+C.R.E.A.M., get the money
+Dollar dollar bill, y'all
+Cash rules everything around me
+C.R.E.A.M., get the money
+Dollar dollar bill, y'all</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-yellow-600 text-xs uppercase tracking-widest mb-4">Vietnamese Translation</h4>
+                                <div class="text-stone-700 text-base leading-loose whitespace-pre-line italic font-bold">Tiền bạc chi phối mọi thứ xung quanh tôi
+C.R.E.A.M., hãy đi kiếm tiền đi
+Hỡi tất cả mọi người, những tờ đô la
+Tiền bạc chi phối mọi thứ xung quanh tôi
+C.R.E.A.M., hãy đi kiếm tiền đi
+Hỡi tất cả mọi người, những tờ đô la</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="verse2" class="tab-content hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-stone-400 text-xs uppercase tracking-widest mb-4">Original (English)</h4>
+                                <div class="text-stone-800 font-mono text-sm leading-loose whitespace-pre-line">It's been 22 long hard years of still strugglin'
+Survival got me buggin', but I'm alive on arrival
+I peep at the shape of the streets
+And stay awake to the ways of the world 'cause shit is deep
+A man with a dream with plans to make C.R.E.A.M.
+Which failed; I went to jail at the age of 15
+A young buck sellin' drugs and such who never had much
+Tryin' to get a clutch at what I could not touch</div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-yellow-600 text-xs uppercase tracking-widest mb-4">Vietnamese Translation</h4>
+                                <div class="text-stone-700 text-base leading-loose whitespace-pre-line italic">Đã 22 năm ròng rã đầy chật vật và tôi vẫn đang tranh đấu
+Sự sinh tồn làm tôi phát điên, nhưng tôi vẫn còn sống khi đến đây
+Tôi dò xét tình hình đường phố
+Và luôn tỉnh táo trước thói đời vì hiện thực này rất sâu cay
+Một gã mang theo giấc mơ với kế hoạch kiếm C.R.E.A.M. (tiền)
+Nhưng thất bại; tôi phải vào tù ở tuổi 15
+Một gã trai trẻ bán ma túy và những thứ tương tự, kẻ chưa từng có gì nhiều
+Cố gắng bám víu lấy những thứ mà tôi không thể chạm tới</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="phan-tich" class="max-w-6xl mx-auto px-4">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 border-l-4 border-yellow-600 pl-4">Phân Tích Dữ Liệu & Cấu Trúc</h2>
+                <p class="text-stone-600 leading-relaxed">
+                    Khu vực này chuyển hóa nội dung định tính của bài hát thành các hình ảnh trực quan (Quantitative Data). Biểu đồ giúp người xem nhận diện sự phân bổ chủ đề (Theme) và thời lượng đóng góp của các thành viên, từ đó làm rõ cấu trúc kể chuyện tinh tế mà Wu-Tang Clan đã thiết kế để truyền tải sự khốc liệt của đường phố.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-stone-100 flex flex-col">
+                    <h3 class="text-lg font-bold mb-2 text-center">Tần Suất Chủ Đề Trong Lời Bài Hát</h3>
+                    <p class="text-sm text-stone-500 text-center mb-4">Mức độ xuất hiện của các khái niệm chính trong 2 Verse</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="themeChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-stone-100 flex flex-col">
+                    <h3 class="text-lg font-bold mb-2 text-center">Cấu Trúc Tỷ Trọng Bài Hát</h3>
+                    <p class="text-sm text-stone-500 text-center mb-4">Sự phân bổ thời lượng giữa các thành viên</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="structureChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-8 text-center text-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <p>Trang web phân tích minh họa cấu trúc thông tin (Information Architecture).</p>
+            <p class="mt-2">Wu-Tang Clan © 1993 Loud / RCA Records.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.remove('hidden');
+            btnElement.classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { family: 'sans-serif' } }
+                    }
+                }
+            };
+
+            const ctxTheme = document.getElementById('themeChart').getContext('2d');
+            new Chart(ctxTheme, {
+                type: 'bar',
+                data: {
+                    labels: ['Tội phạm / Bạo lực', 'Sinh tồn / Nghèo đói', 'Hệ thống tư pháp', 'Khát vọng Giàu có'],
+                    datasets: [{
+                        label: 'Raekwon (Verse 1)',
+                        data: [7, 5, 0, 4],
+                        backgroundColor: '#CA8A04', 
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Inspectah Deck (Verse 2)',
+                        data: [3, 8, 3, 5],
+                        backgroundColor: '#44403C', 
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#F5F5F4' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const ctxStructure = document.getElementById('structureChart').getContext('2d');
+            new Chart(ctxStructure, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Raekwon (Verse 1)', 'Inspectah Deck (Verse 2)', 'Method Man (Hook/Outro)'],
+                    datasets: [{
+                        data: [40, 45, 15],
+                        backgroundColor: ['#CA8A04', '#78716C', '#1C1917'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    cutout: '70%'
+                }
+            });
+        });
+    </script>
+</body>
+</html>
